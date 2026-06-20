@@ -13,7 +13,7 @@
     max-width: $max-content-width;
     margin: 0 auto;
     padding: 0 $spacing-md;
-    height: 4.25rem; // 68px mobile header
+    height: $header-height-mobile;
     
     @media (min-width: $breakpoint-tablet) {
       height: $header-height-desktop;
@@ -224,8 +224,13 @@
 // ─── Cart Dropdown ────────────────────────────────────
 .cart-dropdown {
   position: absolute;
-  top: calc(4.25rem + 0.5rem);
+  top: calc($header-height-mobile + $spacing-sm);
   right: $spacing-sm;
+
+  @media (min-width: $breakpoint-tablet) {
+    top: calc($header-height-desktop + $spacing-sm);
+    right: $spacing-xl;
+  }
   z-index: 250;
   width: min(calc(100vw - 2rem), 22.5rem);
   background-color: $color-white;
