@@ -29,7 +29,7 @@
 
 ## 3. In Progress
 
-**Current feature/task:** Lightbox implemented — awaiting next instructions
+**Current feature/task:** Complete — all units implemented
 
 **Unit decomposition** (per SKILL.md 8.2 — checked off as each unit is committed):
 
