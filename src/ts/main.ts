@@ -56,8 +56,8 @@ document.addEventListener("keydown", (e) => {
 function toggleCart() {
   if (!cartBtn || !cartDropdown) return;
   const isOpen = cartDropdown.getAttribute("aria-hidden") === "false";
-  cartDropdown.setAttribute("aria-hidden", String(!isOpen));
-  cartBtn.setAttribute("aria-expanded", String(!isOpen));
+  cartDropdown.setAttribute("aria-hidden", String(isOpen));
+  cartBtn.setAttribute("aria-expanded", String(isOpen));
 }
 
 function closeCart() {
