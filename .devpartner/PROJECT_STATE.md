@@ -29,7 +29,7 @@
 
 ## 3. In Progress
 
-**Current feature/task:** User is reviewing the UI to match the design — waiting for next instructions
+**Current feature/task:** UI styled to match design — user reviewing, awaiting next instructions
 
 **Unit decomposition** (per SKILL.md 8.2 — checked off as each unit is committed):
 
