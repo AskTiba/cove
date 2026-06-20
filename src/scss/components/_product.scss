@@ -474,6 +474,29 @@
   }
 }
 
+// ─── Toast Notification ────────────────────────────────
+.toast {
+  position: fixed;
+  bottom: $spacing-xl;
+  left: 50%;
+  transform: translateX(-50%) translateY(calc(100% + $spacing-xl));
+  z-index: 400;
+  background-color: $color-very-dark-blue;
+  color: $color-white;
+  font-weight: $font-weight-bold;
+  font-size: 0.875rem;
+  padding: $spacing-md $spacing-xl;
+  border-radius: $radius-sm;
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  white-space: nowrap;
+
+  &[aria-hidden="false"] {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
 // ─── Checkout Button ───────────────────────────────────
 .checkout-btn {
   width: 100%;

@@ -30,7 +30,42 @@ const images = [
   "./images/image-product-4.jpg",
 ];
 let quantity = 0;
-let cartItems = 0;
+let cartItems = loadCart();
+
+const toast = document.querySelector<HTMLElement>(".toast");
+let toastTimer: number | undefined;
+
+const CART_STORAGE_KEY = "ecommerce-cart";
+
+function loadCart(): number {
+  try {
+    const saved = localStorage.getItem(CART_STORAGE_KEY);
+    return saved ? JSON.parse(saved) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function saveCart(count: number) {
+  try {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(count));
+  } catch {
+    // Storage unavailable — silently fail
+  }
+}
+
+function showToast(message: string) {
+  if (!toast) return;
+  toast.textContent = message;
+  toast.setAttribute("aria-hidden", "false");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    toast.setAttribute("aria-hidden", "true");
+  }, 2000);
+}
+
+// Restore persisted cart on load
+updateCartUI();
 
 // ─── Mobile Nav ─────────────────────────────────────────
 function openNav() {
@@ -167,6 +202,8 @@ function updateCartUI() {
       updateCartUI();
     });
   }
+
+  saveCart(cartItems);
 }
 
 addToCartBtn?.addEventListener("click", () => {
@@ -177,6 +214,8 @@ addToCartBtn?.addEventListener("click", () => {
     updateCartUI();
     
     // Add brief animation to button
+    showToast(`Added ${quantity} item${quantity > 1 ? "s" : ""} to cart`);
+
     addToCartBtn.style.transform = "scale(0.95)";
     setTimeout(() => {
       addToCartBtn.style.transform = "scale(1)";
