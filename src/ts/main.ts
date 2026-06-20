@@ -208,13 +208,13 @@ function updateCartUI() {
 
 addToCartBtn?.addEventListener("click", () => {
   if (quantity > 0) {
+    const addedQty = quantity;
     cartItems += quantity;
     quantity = 0;
     updateQuantityDisplay();
     updateCartUI();
-    
-    // Add brief animation to button
-    showToast(`Added ${quantity} item${quantity > 1 ? "s" : ""} to cart`);
+
+    showToast(`Added ${addedQty} item${addedQty > 1 ? "s" : ""} to cart`);
 
     addToCartBtn.style.transform = "scale(0.95)";
     setTimeout(() => {
