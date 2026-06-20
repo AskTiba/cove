@@ -16,6 +16,10 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  @media (min-width: 64rem) { // $breakpoint-desktop
+    overflow: hidden;
+  }
 }
 
 img,

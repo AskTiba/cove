@@ -5,7 +5,6 @@
   position: relative;
   z-index: 100;
   background-color: $color-white;
-  border-bottom: 1px solid $color-light-grayish-blue;
 
   &__container {
     display: flex;
@@ -15,6 +14,12 @@
     margin: 0 auto;
     padding: 0 $spacing-md;
     height: 4.25rem; // 68px mobile header
+    
+    @media (min-width: $breakpoint-tablet) {
+      height: $header-height-desktop;
+      border-bottom: 1px solid $color-light-grayish-blue;
+      padding: 0; // Removes padding since margin auto centers it and aligns with content below
+    }
   }
 
   // ─── Mobile Menu Toggle ───────────────────────────────
@@ -94,7 +99,7 @@
       flex-direction: row;
       gap: $spacing-xl;
       height: $header-height-desktop;
-      align-items: stretch;
+      align-items: center; // Centers the links vertically rather than stretching them
     }
   }
 
@@ -106,16 +111,15 @@
     @media (min-width: $breakpoint-tablet) {
       font-weight: $font-weight-regular;
       color: $color-dark-grayish-blue;
-      display: flex;
-      align-items: center;
-      height: 100%;
+      display: inline-block;
+      padding-bottom: 0.5rem; // Small controlled gap between text and indicator
       position: relative;
       font-size: 0.9375rem;
 
       &::after {
         content: "";
         position: absolute;
-        bottom: 0;
+        bottom: 0; // Attached perfectly below the padding
         left: 0;
         right: 0;
         height: 4px;

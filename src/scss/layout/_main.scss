@@ -4,8 +4,10 @@
   max-width: $max-content-width;
   margin: 0 auto;
 
-  @media (min-width: $breakpoint-tablet) {
-    padding: $spacing-xl;
-    padding-top: 5.625rem;
+  @media (min-width: $breakpoint-desktop) {
+    display: flex;
+    align-items: center;
+    height: calc(100vh - #{$header-height-desktop});
+    padding: 0 $spacing-xl 2rem $spacing-xl; // Ensures bottom padding without causing scroll
   }
 }
