@@ -1,0 +1,11 @@
+@use "../base/variables" as *;
+
+.main {
+  max-width: $max-content-width;
+  margin: 0 auto;
+
+  @media (min-width: $breakpoint-tablet) {
+    padding: $spacing-xl;
+    padding-top: 5.625rem;
+  }
+}
