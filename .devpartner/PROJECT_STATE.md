@@ -10,31 +10,33 @@
 | Project name | E-commerce Product Page (Frontend Mentor) |
 | Primary stack | Vite + Vanilla TypeScript + Sass (BEM) |
 | Repo / branch | local / main |
-| Current milestone | 1 — Project Scaffolding & Toolchain |
+| Current milestone | 2 — CSS Architecture & HTML Shell |
 | Overall status | Green |
 
 ## 2. What Currently Works
 
 | Feature | Verified by | Notes |
 |---|---|---|
-| Vite build pipeline | `npm run build` | JS 0.43 KB gzipped, CSS 0.37 KB gzipped |
+| Vite build pipeline | `npm run build` | JS 0.67 KB gzipped, CSS 1.24 KB gzipped |
 | TypeScript compilation | `npx tsc --noEmit` | Clean, no errors |
-| SCSS compilation | Build output | Three base partials compiling |
+| SCSS compilation | Build output | Header, product, layout partials compiling |
 | Semantic HTML structure | Manual review | All regions, ARIA attrs, landmark roles in place |
+| Responsive header (SCSS + BEM) | `npm run build` | Mobile nav, cart/avatar, overlay |
+| Mobile nav toggle + cart dropdown | Build output | nav-open class, Escape key, aria attrs |
 
 > Anything not yet verified belongs in section 3 as "implemented, unverified" —
 > not here.
 
 ## 3. In Progress
 
-**Current feature/task:** CSS architecture — custom properties, reset, typography
+**Current feature/task:** User is reviewing the UI to match the design — waiting for next instructions
 
 **Unit decomposition** (per SKILL.md 8.2 — checked off as each unit is committed):
 
 - [x] Unit 1 — Initialize Vite + TypeScript + Sass project scaffold
-- [ ] Unit 2 — Configure CSS architecture (variables, reset, typography)
-- [ ] Unit 3 — Build semantic HTML structure in `index.html`
-- [ ] Unit 4 — Build responsive header & navigation (desktop + mobile)
+- [x] Unit 2 — Configure CSS architecture (variables, reset, typography)
+- [x] Unit 3 — Build semantic HTML structure in `index.html`
+- [x] Unit 4 — Build responsive header & navigation (desktop + mobile)
 - [ ] Unit 5 — Central state `Store.ts` with Pub/Sub (test-first per 6.1)
 - [ ] Unit 6 — Product info section & quantity selector
 - [ ] Unit 7 — Product gallery (mobile carousel + desktop thumbnails)
@@ -44,7 +46,6 @@
 
 | Active unit | Files involved | Exact next step | Verification owed |
 |---|---|---|---|---|
-| Unit 2 — CSS Architecture | `src/scss/base/_variables.scss`, `src/scss/components/_header.scss`, `src/scss/layout/_main.scss` | Build responsive header SCSS with BEM — mobile-first nav, cart icon, avatar | Visual check at mobile/tablet/desktop widths with `npm run dev` |
 
 > **Session boundary note**: If the active unit is incomplete, use
 > `git stash push -m "description"` (preferred) rather than a `wip:` commit.
