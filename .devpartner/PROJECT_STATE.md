@@ -29,7 +29,7 @@
 
 ## 3. In Progress
 
-**Current feature/task:** UI styled to match design — user reviewing, awaiting next instructions
+**Current feature/task:** Lightbox implemented — awaiting next instructions
 
 **Unit decomposition** (per SKILL.md 8.2 — checked off as each unit is committed):
 
@@ -40,7 +40,7 @@
 - [ ] Unit 5 — Central state `Store.ts` with Pub/Sub (test-first per 6.1)
 - [ ] Unit 6 — Product info section & quantity selector
 - [ ] Unit 7 — Product gallery (mobile carousel + desktop thumbnails)
-- [ ] Unit 8 — Lightbox modal (accessible, focus-trapped)
+- [x] Unit 8 — Lightbox modal (accessible, focus-trapped)
 - [ ] Unit 9 — Cart system (dropdown, add/remove, badge sync)
 - [ ] Unit 10 — End-to-end polish, final responsive audit, attribution
 
