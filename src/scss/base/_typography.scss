@@ -1,0 +1,13 @@
+@use "variables" as *;
+
+body {
+  font-family: $font-family-primary;
+  font-size: $font-size-body;
+  font-weight: $font-weight-regular;
+  color: $color-dark-grayish-blue;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: $font-weight-bold;
+  color: $color-very-dark-blue;
+}

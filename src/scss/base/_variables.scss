@@ -1,0 +1,44 @@
+// ─── Colors ─────────────────────────────────────────────
+// Primary
+$color-orange: hsl(26, 100%, 55%);
+$color-pale-orange: hsl(25, 100%, 94%);
+
+// Neutral
+$color-very-dark-blue: hsl(220, 13%, 13%);
+$color-dark-grayish-blue: hsl(219, 9%, 45%);
+$color-grayish-blue: hsl(220, 14%, 75%);
+$color-light-grayish-blue: hsl(223, 64%, 98%);
+$color-white: hsl(0, 0%, 100%);
+$color-black: hsl(0, 0%, 0%);
+$color-black-alpha-75: hsla(0, 0%, 0%, 0.75);
+
+// ─── Typography ─────────────────────────────────────────
+$font-family-primary: "Kumbh Sans", sans-serif;
+$font-weight-regular: 400;
+$font-weight-bold: 700;
+$font-size-body: 1rem; // 16px
+
+// ─── Layout ─────────────────────────────────────────────
+$max-content-width: 69.375rem; // 1110px
+$header-height-desktop: 7rem;
+
+// ─── Breakpoints (content-based) ──────────────────────────
+$breakpoint-tablet: 37.5rem;  // 600px
+$breakpoint-desktop: 64rem;   // 1024px
+
+// ─── Spacing ────────────────────────────────────────────
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$spacing-xl: 2rem;
+$spacing-2xl: 3rem;
+
+// ─── Border Radius ──────────────────────────────────────
+$radius-sm: 0.5rem;
+$radius-md: 0.625rem;
+$radius-lg: 1rem;
+$radius-full: 9999px;
+
+// ─── Touch targets ─────────────────────────────────────
+$min-touch-size: 2.75rem; // 44px floor
