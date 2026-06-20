@@ -183,3 +183,116 @@ addToCartBtn?.addEventListener("click", () => {
     }, 100);
   }
 });
+
+// ─── Lightbox ───────────────────────────────────────────
+const lightbox = document.querySelector<HTMLElement>(".lightbox");
+const lightboxClose = document.querySelector<HTMLButtonElement>(".lightbox__close");
+const lightboxImage = document.querySelector<HTMLImageElement>(".lightbox__main-image");
+const lightboxPrev = document.querySelector<HTMLButtonElement>(".lightbox__nav--prev");
+const lightboxNext = document.querySelector<HTMLButtonElement>(".lightbox__nav--next");
+const lightboxThumbs = document.querySelectorAll<HTMLButtonElement>(".lightbox__thumb");
+
+let previouslyFocused: HTMLElement | null = null;
+
+function updateLightboxImage(index: number) {
+  if (!lightboxImage) return;
+  currentImageIndex = index;
+  lightboxImage.src = images[currentImageIndex];
+
+  lightboxThumbs.forEach((thumb, i) => {
+    thumb.classList.toggle("lightbox__thumb--active", i === currentImageIndex);
+  });
+}
+
+function trapFocus(e: KeyboardEvent) {
+  if (!lightbox) return;
+  const focusable = lightbox.querySelectorAll<HTMLElement>(
+    "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])"
+  );
+  if (focusable.length === 0) return;
+
+  const first = focusable[0] as HTMLElement;
+  const last = focusable[focusable.length - 1] as HTMLElement;
+
+  if (e.key === "Tab") {
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    const prev = currentImageIndex === 0 ? images.length - 1 : currentImageIndex - 1;
+    updateLightboxImage(prev);
+  }
+
+  if (e.key === "ArrowRight") {
+    e.preventDefault();
+    const next = currentImageIndex === images.length - 1 ? 0 : currentImageIndex + 1;
+    updateLightboxImage(next);
+  }
+}
+
+function openLightbox() {
+  if (!lightbox) return;
+  previouslyFocused = document.activeElement as HTMLElement;
+  lightbox.setAttribute("aria-hidden", "false");
+  updateLightboxImage(currentImageIndex);
+  document.addEventListener("keydown", trapFocus);
+  lightboxClose?.focus();
+}
+
+function closeLightbox() {
+  if (!lightbox) return;
+  lightbox.setAttribute("aria-hidden", "true");
+  document.removeEventListener("keydown", trapFocus);
+  previouslyFocused?.focus();
+  previouslyFocused = null;
+}
+
+function handleMainImageClick() {
+  if (window.innerWidth >= 1024) {
+    openLightbox();
+  }
+}
+
+function handleMainImageKey(e: KeyboardEvent) {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    handleMainImageClick();
+  }
+}
+
+mainImage?.addEventListener("click", handleMainImageClick);
+mainImage?.addEventListener("keydown", handleMainImageKey);
+
+lightboxClose?.addEventListener("click", closeLightbox);
+
+lightbox?.addEventListener("click", (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+
+lightboxPrev?.addEventListener("click", () => {
+  const prev = currentImageIndex === 0 ? images.length - 1 : currentImageIndex - 1;
+  updateLightboxImage(prev);
+});
+
+lightboxNext?.addEventListener("click", () => {
+  const next = currentImageIndex === images.length - 1 ? 0 : currentImageIndex + 1;
+  updateLightboxImage(next);
+});
+
+lightboxThumbs.forEach((thumb, index) => {
+  thumb.addEventListener("click", () => updateLightboxImage(index));
+});
+
+// Close lightbox on Escape (separate from nav/cart Escape handler)
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeLightbox();
+  }
+});

@@ -48,6 +48,47 @@
     </aside>
   </header>
 
+  <div class="lightbox" role="dialog" aria-label="Product image gallery" aria-modal="true" aria-hidden="true">
+    <div class="lightbox__container">
+      <button class="lightbox__close" aria-label="Close lightbox" type="button">
+        <img src="./images/icon-close.svg" alt="" aria-hidden="true" width="14" height="15" />
+      </button>
+      <div class="lightbox__gallery">
+        <div class="lightbox__main">
+          <button class="lightbox__nav lightbox__nav--prev" aria-label="Previous image" type="button">
+            <img src="./images/icon-previous.svg" alt="" aria-hidden="true" width="12" height="18" />
+          </button>
+          <img src="./images/image-product-1.jpg" alt="Fall Limited Edition Sneakers" class="lightbox__main-image" width="550" height="550" />
+          <button class="lightbox__nav lightbox__nav--next" aria-label="Next image" type="button">
+            <img src="./images/icon-next.svg" alt="" aria-hidden="true" width="13" height="18" />
+          </button>
+        </div>
+        <ul class="lightbox__thumbnails" role="list" aria-label="Product image thumbnails">
+          <li>
+            <button class="lightbox__thumb" aria-label="View image 1" type="button">
+              <img src="./images/image-product-1-thumbnail.jpg" alt="" width="88" height="88" />
+            </button>
+          </li>
+          <li>
+            <button class="lightbox__thumb" aria-label="View image 2" type="button">
+              <img src="./images/image-product-2-thumbnail.jpg" alt="" width="88" height="88" />
+            </button>
+          </li>
+          <li>
+            <button class="lightbox__thumb" aria-label="View image 3" type="button">
+              <img src="./images/image-product-3-thumbnail.jpg" alt="" width="88" height="88" />
+            </button>
+          </li>
+          <li>
+            <button class="lightbox__thumb" aria-label="View image 4" type="button">
+              <img src="./images/image-product-4-thumbnail.jpg" alt="" width="88" height="88" />
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
   <aside class="overlay" aria-hidden="true"></aside>
 
   <main class="main">
@@ -64,6 +105,8 @@
               class="gallery__main-image"
               width="445"
               height="445"
+              tabindex="0"
+              role="button"
             />
             <button class="gallery__next" aria-label="Next image" type="button">
               <img src="./images/icon-next.svg" alt="" aria-hidden="true" width="13" height="18" />

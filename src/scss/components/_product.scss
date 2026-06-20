@@ -93,8 +93,8 @@
   }
 
   &__discount {
-    background-color: $color-very-dark-blue;
-    color: $color-white;
+    background-color: $color-pale-orange;
+    color: $color-orange;
     font-weight: $font-weight-bold;
     font-size: 1rem;
     padding: 0.25rem 0.5rem;
@@ -172,6 +172,7 @@
     @media (min-width: $breakpoint-desktop) {
       aspect-ratio: 1;
       max-height: min(35vw, 65vh);
+      cursor: zoom-in;
     }
   }
 
@@ -287,5 +288,204 @@
   &__value {
     font-weight: $font-weight-bold;
     color: $color-very-dark-blue;
+  }
+}
+
+// ─── Lightbox ────────────────────────────────────────────
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-black-alpha-75;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+
+  &[aria-hidden="false"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  &__container {
+    position: relative;
+    width: min(90vw, 34.375rem);
+  }
+
+  &__close {
+    position: absolute;
+    top: -2.5rem;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: $min-touch-size;
+    min-height: $min-touch-size;
+    z-index: 10;
+
+    img {
+      filter: brightness(0) invert(1);
+      transition: filter 0.2s ease;
+    }
+
+    &:hover img {
+      filter: brightness(0) saturate(100%) invert(62%) sepia(88%) saturate(1000%)
+        hue-rotate(0deg);
+    }
+  }
+
+  &__gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  &__main {
+    position: relative;
+    border-radius: $radius-lg;
+    overflow: hidden;
+  }
+
+  &__main-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: $radius-lg;
+  }
+
+  &__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3.5rem;
+    height: 3.5rem;
+    background-color: $color-white;
+    border-radius: $radius-full;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.75;
+    }
+
+    &--prev {
+      left: -1.25rem;
+    }
+
+    &--next {
+      right: -1.25rem;
+    }
+  }
+
+  &__thumbnails {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    padding: 0 0.5rem;
+
+    li {
+      list-style: none;
+    }
+  }
+
+  &__thumb {
+    border-radius: $radius-md;
+    overflow: hidden;
+    cursor: pointer;
+    width: 100%;
+    display: block;
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: hsla(0, 0%, 100%, 0.5);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    &:hover::after {
+      opacity: 1;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    &--active {
+      outline: 2px solid $color-orange;
+
+      &::after {
+        opacity: 1;
+        background-color: hsla(0, 0%, 100%, 0.75);
+      }
+    }
+  }
+}
+
+// ─── Cart Item ─────────────────────────────────────────
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin-bottom: 1.5rem;
+
+  &__image {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.25rem;
+    object-fit: cover;
+  }
+
+  &__details {
+    color: $color-dark-grayish-blue;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  &__total {
+    color: $color-very-dark-blue;
+    font-weight: $font-weight-bold;
+  }
+
+  &__delete {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: $min-touch-size;
+    min-height: $min-touch-size;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.5;
+    }
+  }
+}
+
+// ─── Checkout Button ───────────────────────────────────
+.checkout-btn {
+  width: 100%;
+  background-color: $color-orange;
+  color: $color-white;
+  font-weight: $font-weight-bold;
+  font-size: 1rem;
+  padding: 1.25rem;
+  border-radius: $radius-md;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.7;
   }
 }
