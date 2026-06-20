@@ -148,20 +148,20 @@ function updateCartUI() {
     cartBadge.textContent = cartItems.toString();
     
     cartContent.innerHTML = `
-      <div class="cart-item" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; width: 100%;">
-        <img src="./images/image-product-1-thumbnail.jpg" alt="Product" style="width: 3rem; height: 3rem; border-radius: 0.25rem;">
-        <div style="color: hsl(219, 9%, 45%); font-size: 1rem; line-height: 1.5;">
+      <div class="cart-item">
+        <img src="./images/image-product-1-thumbnail.jpg" alt="Product" class="cart-item__image">
+        <div class="cart-item__details">
           <p>Fall Limited Edition Sneakers</p>
-          <p>$125.00 x ${cartItems} <strong style="color: hsl(220, 13%, 13%);">$${(125 * cartItems).toFixed(2)}</strong></p>
+          <p>$125.00 x ${cartItems} <strong class="cart-item__total">$${(125 * cartItems).toFixed(2)}</strong></p>
         </div>
-        <button class="cart-delete" style="margin-left: auto; display: flex;" aria-label="Delete item">
+        <button class="cart-item__delete" aria-label="Delete item">
           <img src="./images/icon-delete.svg" alt="">
         </button>
       </div>
-      <button class="checkout-btn" style="width: 100%; background-color: hsl(26, 100%, 55%); color: white; font-weight: 700; padding: 1.25rem; border-radius: 0.625rem;">Checkout</button>
+      <button class="checkout-btn">Checkout</button>
     `;
 
-    const deleteBtn = cartContent.querySelector(".cart-delete");
+    const deleteBtn = cartContent.querySelector(".cart-item__delete");
     deleteBtn?.addEventListener("click", () => {
       cartItems = 0;
       updateCartUI();
