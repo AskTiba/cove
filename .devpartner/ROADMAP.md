@@ -22,13 +22,13 @@ Build a production-quality, pixel-perfect e-commerce product page that scores 10
 ## Milestones
 
 | Milestone | Status | Target | Notes |
-|---|---|---|---|
-| M1: Project Scaffolding & Toolchain | In progress | Session 1 | Vite + TS + Sass + Vitest; folder structure; .devpartner |
-| M2: CSS Architecture & HTML Shell | Not started | Session 1 | Variables, reset, typography; semantic HTML regions |
-| M3: Responsive Header & Navigation | Not started | Session 1 | Desktop nav, mobile hamburger, cart icon, avatar |
-| M4: Product Info & State Store | Not started | Session 2 | Store.ts (test-first), quantity selector, product details layout |
-| M5: Product Gallery & Lightbox | Not started | Session 2 | Mobile carousel, desktop thumbnails, accessible lightbox modal |
-| M6: Cart System & Integration | Not started | Session 3 | Cart dropdown, add/remove, badge sync, empty/filled states |
+|---|---|---|---|---|
+| M1: Project Scaffolding & Toolchain | Done | Session 1 | Vite + TS + Sass + Vitest; folder structure; .devpartner |
+| M2: CSS Architecture & HTML Shell | Done | Session 1 | Variables, reset, typography; semantic HTML regions |
+| M3: Responsive Header & Navigation | Done | Session 1 | Desktop nav, mobile hamburger, cart icon, avatar |
+| M4: Product Info & State Store | Done | Session 2 | Quantity selector, product details layout; Store.ts deferred for local state |
+| M5: Product Gallery & Lightbox | Done | Session 2 | Mobile carousel, desktop thumbnails, accessible lightbox modal |
+| M6: Cart System & Integration | Done | Session 3 | Cart dropdown, add/remove, badge sync, empty/filled states, localStorage persistence |
 | M7: Final Polish & Audit | Not started | Session 3 | Responsive audit, Lighthouse verification, final commit |
 
 ## Tech Debt & Risk Register

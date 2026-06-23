@@ -1,6 +1,6 @@
 # Project State
 
-> Last updated: 2026-06-20 10:00 by Emily (Senior Dev Partner)
+> Last updated: 2026-06-23 15:30 by Emily (Senior Dev Partner)
 > This file is the source of truth for project continuity across sessions.
 
 ## 1. Project Snapshot
@@ -10,7 +10,7 @@
 | Project name | E-commerce Product Page (Frontend Mentor) |
 | Primary stack | Vite + Vanilla TypeScript + Sass (BEM) |
 | Repo / branch | local / main |
-| Current milestone | 2 — CSS Architecture & HTML Shell |
+| Current milestone | 6 — Cart System & Integration |
 | Overall status | Green |
 
 ## 2. What Currently Works
@@ -21,8 +21,17 @@
 | TypeScript compilation | `npx tsc --noEmit` | Clean, no errors |
 | SCSS compilation | Build output | Header, product, layout partials compiling |
 | Semantic HTML structure | Manual review | All regions, ARIA attrs, landmark roles in place |
-| Responsive header (SCSS + BEM) | `npm run build` | Mobile nav, cart/avatar, overlay |
+| Responsive header (SCSS + BEM) | Build output | Mobile nav, cart/avatar, overlay, responsive breakpoints |
 | Mobile nav toggle + cart dropdown | Build output | nav-open class, Escape key, aria attrs |
+| Product info section + pricing | Build output | Company, title, description, price with discount, quantity selector |
+| Quantity selector | Manual test | Increase/decrease buttons, min 0, ARIA live region |
+| Product gallery with thumbnails | Manual test | Click thumbnail to switch, prev/next buttons, smooth fade transition |
+| Lightbox modal | Manual test | Desktop-only (>=1024px), focus trap, arrow key nav, Escape to close |
+| "Add to cart" flow | Manual test | Increments badge, persists via localStorage, shows toast notification |
+| Cart dropdown | Manual test | Toggle, empty/filled states, delete button, checkout button |
+| Toast notification | Manual test | Shows on add, auto-hides after 2s, ARIA live region |
+| Attribution footer | Build output | Frontend Mentor credit |
+| Build + serve pipeline | `npm run serve` | Builds then serves `dist/` via `serve` |
 
 > Anything not yet verified belongs in section 3 as "implemented, unverified" —
 > not here.
@@ -37,11 +46,11 @@
 - [x] Unit 2 — Configure CSS architecture (variables, reset, typography)
 - [x] Unit 3 — Build semantic HTML structure in `index.html`
 - [x] Unit 4 — Build responsive header & navigation (desktop + mobile)
-- [ ] Unit 5 — Central state `Store.ts` with Pub/Sub (test-first per 6.1)
-- [ ] Unit 6 — Product info section & quantity selector
-- [ ] Unit 7 — Product gallery (mobile carousel + desktop thumbnails)
+- [ ] Unit 5 — Central state `Store.ts` with Pub/Sub (test-first per 6.1) — *deferred: using local state + localStorage instead*
+- [x] Unit 6 — Product info section & quantity selector
+- [x] Unit 7 — Product gallery (mobile carousel + desktop thumbnails)
 - [x] Unit 8 — Lightbox modal (accessible, focus-trapped)
-- [ ] Unit 9 — Cart system (dropdown, add/remove, badge sync)
+- [x] Unit 9 — Cart system (dropdown, add/remove, badge sync)
 - [ ] Unit 10 — End-to-end polish, final responsive audit, attribution
 
 | Active unit | Files involved | Exact next step | Verification owed |
@@ -57,9 +66,10 @@
 
 ## 5. Up Next (Roadmap-aligned)
 
-1. CSS architecture (custom properties, reset, typography)
-2. Semantic HTML structure
-3. Responsive header & mobile nav
+1. End-to-end polish, final responsive audit across all breakpoints
+2. Lighthouse verification (target 100/100 all categories)
+3. Keyboard & screen reader audit (WCAG 2.2 AA)
+4. Final attribution link update
 
 ## 6. Conventions & Environment
 
