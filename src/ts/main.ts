@@ -24,10 +24,10 @@ const addToCartBtn = document.querySelector<HTMLButtonElement>(".product__add-bt
 // ─── State ─────────────────────────────────────────────
 let currentImageIndex = 0;
 const images = [
-  "./images/image-product-1.jpg",
-  "./images/image-product-2.jpg",
-  "./images/image-product-3.jpg",
-  "./images/image-product-4.jpg",
+  new URL("../../images/image-product-1.jpg", import.meta.url).href,
+  new URL("../../images/image-product-2.jpg", import.meta.url).href,
+  new URL("../../images/image-product-3.jpg", import.meta.url).href,
+  new URL("../../images/image-product-4.jpg", import.meta.url).href,
 ];
 let quantity = 0;
 let cartItems = loadCart();
