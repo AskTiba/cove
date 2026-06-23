@@ -1,5 +1,8 @@
 import "../scss/main.scss";
 
+const cartThumbSrc = new URL("../../images/image-product-1-thumbnail.jpg", import.meta.url).href;
+const deleteIconSrc = new URL("../../images/icon-delete.svg", import.meta.url).href;
+
 // ─── Elements ───────────────────────────────────────────
 const menuToggle = document.querySelector<HTMLButtonElement>(".header__menu-toggle");
 const navClose = document.querySelector<HTMLButtonElement>(".header__nav-close");
@@ -184,13 +187,13 @@ function updateCartUI() {
     
     cartContent.innerHTML = `
       <div class="cart-item">
-        <img src="./images/image-product-1-thumbnail.jpg" alt="Product" class="cart-item__image">
+        <img src="${cartThumbSrc}" alt="Product" class="cart-item__image">
         <div class="cart-item__details">
           <p>Fall Limited Edition Sneakers</p>
           <p>$125.00 x ${cartItems} <strong class="cart-item__total">$${(125 * cartItems).toFixed(2)}</strong></p>
         </div>
         <button class="cart-item__delete" aria-label="Delete item">
-          <img src="./images/icon-delete.svg" alt="">
+          <img src="${deleteIconSrc}" alt="">
         </button>
       </div>
       <button class="checkout-btn">Checkout</button>

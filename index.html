@@ -178,6 +178,15 @@
     Coded by <a href="#">Your Name Here</a>.
   </footer>
 
+  <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
+    <defs>
+      <filter id="liquid-glass">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <script type="module" src="./src/ts/main.ts"></script>
 </body>
 </html>
