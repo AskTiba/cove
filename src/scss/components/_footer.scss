@@ -1,0 +1,99 @@
+@use "../base/variables" as *;
+
+.attribution {
+  position: relative;
+  padding: $spacing-lg $spacing-md;
+  margin-top: $spacing-2xl;
+  background: hsla(0, 0%, 100%, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid hsla(26, 100%, 55%, 0.2);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      hsla(26, 100%, 55%, 0.04)
+    );
+    pointer-events: none;
+  }
+
+  &__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-md;
+    flex-wrap: wrap;
+    max-width: $max-content-width;
+    margin: 0 auto;
+  }
+
+  &__challenge,
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+
+  &__label {
+    font-size: 0.8125rem;
+    color: $color-dark-grayish-blue;
+  }
+
+  &__link {
+    font-size: 0.8125rem;
+    font-weight: $font-weight-bold;
+    color: $color-very-dark-blue;
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $color-orange;
+    }
+  }
+
+  &__divider {
+    width: 1px;
+    height: 1rem;
+    background: $color-grayish-blue;
+  }
+
+  &__sep {
+    color: $color-grayish-blue;
+    margin: 0 $spacing-xs;
+  }
+
+  &__author a {
+    display: inline-flex;
+    align-items: center;
+    color: $color-dark-grayish-blue;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $color-orange;
+    }
+
+    svg {
+      display: block;
+    }
+  }
+
+  @media (max-width: $breakpoint-tablet) {
+    padding: $spacing-md;
+
+    &__inner {
+      flex-direction: column;
+      gap: $spacing-sm;
+      text-align: center;
+    }
+
+    &__divider {
+      width: 3rem;
+      height: 1px;
+    }
+  }
+}
