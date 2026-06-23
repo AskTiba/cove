@@ -73,5 +73,6 @@ This project reinforced several frontend fundamentals:
 ## Author
 
 - **Tibamwenda Anthony**
-- Frontend Mentor — [@tibamwenda](https://www.frontendmentor.io/profile/tibamwenda)
-- GitHub — [tibamwenda](https://github.com/tibamwenda)
+- Frontend Mentor — [@AskTiba](https://www.frontendmentor.io/profile/AskTiba)
+- GitHub — [AskTiba](https://github.com/AskTiba)
+- LinkedIn — [Anthony Tibamwenda](https://www.linkedin.com/in/anthony-tibamwenda-64144820b/)
