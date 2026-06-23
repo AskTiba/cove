@@ -35,8 +35,8 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [https://www.frontendmentor.io/solutions/...](https://www.frontendmentor.io/solutions/...)
-- Live Site URL: [https://your-live-site-url.com](https://your-live-site-url.com)
+- Solution URL: [https://github.com/AskTiba/cove](https://github.com/AskTiba/cove)
+- Live Site URL: [https://cove-hazel.vercel.app/](https://cove-hazel.vercel.app/)
 
 ## My process
 
