@@ -73,10 +73,13 @@ updateCartUI();
 // ─── Mobile Nav ─────────────────────────────────────────
 function openNav() {
   document.documentElement.classList.add("nav-open");
+  const firstLink = document.querySelector<HTMLElement>(".header__nav-link");
+  firstLink?.focus();
 }
 
 function closeNav() {
   document.documentElement.classList.remove("nav-open");
+  menuToggle?.focus();
 }
 
 menuToggle?.addEventListener("click", openNav);
@@ -87,6 +90,19 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeNav();
     closeCart();
+    closeLightbox();
+  }
+});
+
+// Trap focus inside nav when open
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Tab") return;
+  const nav = document.querySelector<HTMLElement>(".header__nav");
+  if (!nav || !document.documentElement.classList.contains("nav-open")) return;
+  if (!nav.contains(document.activeElement)) {
+    e.preventDefault();
+    const first = nav.querySelector<HTMLElement>("a, button");
+    first?.focus();
   }
 });
 
@@ -94,14 +110,22 @@ document.addEventListener("keydown", (e) => {
 function toggleCart() {
   if (!cartBtn || !cartDropdown) return;
   const isOpen = cartDropdown.getAttribute("aria-hidden") === "false";
-  cartDropdown.setAttribute("aria-hidden", String(isOpen));
-  cartBtn.setAttribute("aria-expanded", String(isOpen));
+  cartDropdown.setAttribute("aria-hidden", String(!isOpen));
+  cartBtn.setAttribute("aria-expanded", String(!isOpen));
+
+  if (isOpen) {
+    cartBtn.focus();
+  } else {
+    const firstFocusable = cartDropdown.querySelector<HTMLElement>("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+    firstFocusable?.focus();
+  }
 }
 
 function closeCart() {
   if (!cartBtn || !cartDropdown) return;
   cartDropdown.setAttribute("aria-hidden", "true");
   cartBtn.setAttribute("aria-expanded", "false");
+  cartBtn.focus();
 }
 
 cartBtn?.addEventListener("click", (e) => {
@@ -279,10 +303,13 @@ function trapFocus(e: KeyboardEvent) {
   }
 }
 
+const pageWrapper = document.getElementById("page");
+
 function openLightbox() {
   if (!lightbox) return;
   previouslyFocused = document.activeElement as HTMLElement;
   lightbox.setAttribute("aria-hidden", "false");
+  pageWrapper?.setAttribute("aria-hidden", "true");
   updateLightboxImage(currentImageIndex);
   document.addEventListener("keydown", trapFocus);
   lightboxClose?.focus();
@@ -291,7 +318,9 @@ function openLightbox() {
 function closeLightbox() {
   if (!lightbox) return;
   lightbox.setAttribute("aria-hidden", "true");
+  pageWrapper?.removeAttribute("aria-hidden");
   document.removeEventListener("keydown", trapFocus);
+  updateGallery(currentImageIndex);
   previouslyFocused?.focus();
   previouslyFocused = null;
 }
@@ -330,11 +359,4 @@ lightboxNext?.addEventListener("click", () => {
 
 lightboxThumbs.forEach((thumb, index) => {
   thumb.addEventListener("click", () => updateLightboxImage(index));
-});
-
-// Close lightbox on Escape (separate from nav/cart Escape handler)
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    closeLightbox();
-  }
 });

@@ -8,6 +8,7 @@
     display: flex;
     align-items: center;
     height: calc(100vh - #{$header-height-desktop});
-    padding: 0 $spacing-xl 2rem $spacing-xl; // Ensures bottom padding without causing scroll
+    padding: 0 $spacing-xl 2rem $spacing-xl;
+    overflow-y: auto;
   }
 }
